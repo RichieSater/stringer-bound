@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SB}{\mathrm{SB}}
+\newcommand{\pr}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Supplementary material for\\ Ordered simplex caps and the three-observation Stringer bound}
+\author{Richie Sater\\
+Independent researcher, Silver Spring, Maryland, USA\\
+\texttt{richiesater@gmail.com}}
+\date{September 2026}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\begin{document}
+\maketitle
+
+\section{Exact certificate for the two-versus-two crossing}
+Use the notation of the tetrahedral section barrier in the main paper.
+For centered knots $(-1,-u,tv,t)$ with $0<u,v\le1$ and $t>0$,
+we prove $p\le 3M_2^2-2M_2^3$ under centroid order.
+First assume $v<1$.
+For $v<1$ and positive temporary variables $A,B,C,Z$, the divided-difference formula \cite{carlson1991,lasserre2015}
+and its derivative give
+\begin{align}
+ p(A,B,C,Z)&=
+ \frac{C^3}{(C+A)(C+B)(C-Z)}
+ +\frac{Z^3}{(Z+A)(Z+B)(Z-C)},\label{eq:fourcapformula}\\
+ \gamma&=f(0)^{-1}(-p_A,-p_B,p_C,p_Z),
+\end{align}
+where the density $f(0)$ is obtained from \eqref{eq:fourcapformula} by
+replacing $C^3,Z^3$ with $3C^2,3Z^2$.  This is followed by
+$(A,B,C,Z)=(1,u,tv,t)$.  Exact simplification of the upper
+centroid-order condition gives
+\begin{equation}\label{eq:orderfactor}
+ \gamma_3-\gamma_2=\frac{(v-1)R(u,v,t)}{\Delta_0(u,v,t)},
+ \qquad \Delta_0>0,
+\end{equation}
+where
+\begin{align*}
+ R={}&t^4v^2(u^2+u+1)+2t^3uv(u+1)(v+1)\\
+    &+t^2u^2(v^2+4v+1)-u^3.
+\end{align*}
+Since $v<1$, orderedness gives $R\le0$.  The last positive term in $R$
+also gives $t^2(v^2+4v+1)\le u\le1$, so $(u,v,t)$ lies
+in the unit cube.
+
+With $M=\gamma_0+\gamma_1$, exact rational simplification gives
+\begin{equation}\label{eq:fourcomparison}
+ 3M^2-2M^3-p=\frac{t^2P(u,v,t)}{\Delta(u,v,t)},
+\end{equation}
+where $P$ has tensor degree $(9,9,11)$ and
+\[
+ \Delta=27(t+1)^3(t+u)^3(tv+1)^3(tv+u)^3
+ (tuv+tv+uv+u)^3>0.
+\]
+The remaining inequality follows from an exact Bernstein-multiplier
+identity. Recall that the tensor products of
+$B_i^d(z)=\binom di z^i(1-z)^{d-i}$ are nonnegative on a unit cube;
+thus nonnegative coefficients in this basis imply polynomial
+nonnegativity.  There is a polynomial $S$ of tensor degree
+$(6,7,7)$ with 79 positive Bernstein coefficients and all others zero.  Exact integer and rational calculation shows that
+\[
+ H=P+RS
+\]
+has 631 positive Bernstein coefficients of degree $(9,9,11)$ and all 569
+remaining coefficients zero. The rational coefficients of $S$, and the
+integer-arithmetic derivation and sign calculation, are supplied with the
+\href{https://github.com/RichieSater/stringer-bound}{source repository}. Hence on $R\le0$,
+$P=H-RS\ge0$, proving \eqref{eq:fourcomparison}.
+
+When $v=1$, equality of the upper knots removes the information in
+\eqref{eq:orderfactor}.  The remaining centroid inequality has positive
+denominator and numerator
+\[
+ G=-2t^3u-t^3+t^2u^2-4t^2u+3tu^2+3u^2.
+\]
+Orderedness gives $G\ge0$.  If $t\ge1$, then
+\[
+ G\le(u-1)\{(3u+1)t+4u\}\le0,
+\]
+so the nondegenerate ordered domain again has $t<1$.  After the positive
+factor $t^2(1-u)^2$ is removed from the comparison numerator, the boundary
+certificate checks the exact identity
+\[
+ P_\partial=H_\partial+2G(1-u)^2t^2,
+\]
+where all 30 degree-$(4,5)$ Bernstein coefficients of $H_\partial$ are
+nonnegative (19 are positive, 11 are zero).  This closes the repeated-upper
+boundary. The identity for $v<1$ remains valid at $u=1$, so
+repeated lower knots cause no further case. If $u=v=1$, there are two
+knot blocks and the cap equals $I_{M_2}(2,2)$.
+
+\section{The cap criterion for arbitrary sample sizes}
+Use the definitions of $\SB$, $p_n(j)$ and $G_\alpha$ in the main paper.
+\begin{proposition}[Simplex-cap criterion]\label{prop:capcriterion}
+Arrange a sample as $t_1\le\cdots\le t_n$. If $t_1<1$, put
+\[
+z_0=0,\qquad z_k=\frac{t_{k+1}-t_1}{1-t_1}\ (1\le k\le n-1),
+\qquad z_n=1,
+\]
+and
+\[
+s_{n,\alpha}(z)=p_n(0)+\sum_{k=1}^{n-1}
+ \bigl(p_n(n-k)-p_n(n-k-1)\bigr)z_k.
+\]
+Then $\SB\ge G_\alpha(t_1,\ldots,t_n)$ if and only if
+\begin{equation}\label{eq:capcriterion}
+ \Pr_D\!\left\{\sum_{k=1}^{n-1}z_kD_k+D_n
+        >s_{n,\alpha}(z)\right\}\le\alpha,
+ \qquad 0\le z_1\le\cdots\le z_{n-1}\le1.
+\end{equation}
+Consequently, proving \eqref{eq:capcriterion} on the complete ordered
+knot simplex proves distribution-free Stringer coverage at $(n,\alpha)$.
+\end{proposition}
+
+\begin{proof}
+Rewrite the Stringer bound for ascending observations and subtract $t_1$ from
+both the Stringer threshold and the $n+1$ knots
+$(t_1,\ldots,t_n,1)$ in the Dirichlet average. Division by $1-t_1$
+gives the displayed threshold and knots. Exchangeability of the Dirichlet
+weights permits the stated labeling. Because the normalized average has
+knots zero and one, its distribution is continuous, so its
+$(1-\alpha)$-quantile is at most the threshold exactly when its strict
+upper tail there is at most $\alpha$. If $t_1=1$, every observation and
+both bounds equal one. The coverage conclusion follows from the validity
+of $G_\alpha$.
+\end{proof}
+
+\section{A terminal-edge obstruction in every dimension}
+
+The perturbation used in the main paper identifies a necessary condition for the comparison
+at every sample size.
+
+\begin{proposition}[Terminal-edge phase transition]
+\label{prop:terminalbifurcation}
+For each $n\ge2$, let $r_n$ be the unique solution in
+$(1/2,1-1/(2n))$ of
+\begin{equation}\label{eq:terminalcritical}
+ (2r-1)^{n-1}\{2n-1-2(n-1)r\}=r^n,
+\end{equation}
+and put $\alpha_n=r_n^n$.  If $\alpha>\alpha_n$, then some ordered sample
+satisfies $\SB<G_\alpha$.  Moreover,
+\begin{equation}\label{eq:terminalcritical-limit}
+ \alpha_n\longrightarrow\alpha_\infty
+ =0.28466813704083846168\ldots,
+ \qquad \alpha_\infty(1-2\log\alpha_\infty)=1.
+\end{equation}
+Thus for every $\alpha>\alpha_\infty$, pointwise Stringer--Gaffke
+domination fails for all sufficiently large $n$.
+\end{proposition}
+
+\begin{proof}
+Write $p_0=p_n(0)$ and $p_1=p_n(1)$, and consider
+$x(\varepsilon)=(0^{\,n-1},1-\varepsilon,1)$.  If
+$D\sim\operatorname{Dirichlet}(1,\ldots,1)$, then
+\[
+ S=D_{n-1}+D_n\sim\operatorname{Beta}(2,n-1),\qquad
+ W=D_{n-1}/S\sim\operatorname{Unif}(0,1)
+\]
+independently.  The random score is $S(1-\varepsilon W)$ and its barycentric
+threshold is $p_1-\varepsilon(p_1-p_0)$.  Differentiating the conditional
+beta survival probability at zero gives
+\begin{equation}\label{eq:terminalderivative}
+ \left.\frac{d}{d\varepsilon}\Phi_c(x(\varepsilon))
+ \right|_{\varepsilon=0}
+ =f_{2,n-1}(p_1)\left(\frac{p_1}{2}-p_0\right).
+\end{equation}
+Here $\Phi_c(x)=\pr\{x\mathbin{\cdot}D>c\mathbin{\cdot}x\}$,
+and $f_{2,n-1}$ is the beta density. The cap at zero is the calibrated
+step cap of probability $\alpha$.
+Consequently its derivative is positive exactly when $p_1>2p_0$; equivalently,
+the last two threshold weights reverse order because
+$c_{n-1}=p_1-p_0>p_0=c_n$.  The cap criterion then gives
+$\SB<G_\alpha$ for the corresponding sample.
+
+Put $r=\alpha^{1/n}$, so $p_0=1-r$.  Substituting $p_1=2p_0$ in its
+defining binomial tail gives \eqref{eq:terminalcritical}.  For
+\[
+ H_n(r)=\frac{(2r-1)^{n-1}\{2n-1-2(n-1)r\}}{r^n},
+\]
+direct differentiation yields
+\[
+ \frac{d}{dr}\log H_n(r)
+ =\frac{n(2nr-2n+1)}
+ {r(2r-1)(2nr-2n-2r+1)}.
+\]
+The last denominator factor is negative.  Hence $H_n$ increases to
+$r=1-1/(2n)$ and then decreases strictly to $H_n(1)=1$, proving the unique
+nontrivial crossing and the stated direction of its sign.  Finally, for
+fixed $\alpha$,
+\[
+ H_n(\alpha^{1/n})\longrightarrow
+ \alpha(1-2\log\alpha).
+\]
+The limiting function has exactly one nontrivial root in $(0,1)$; the
+convergence is locally uniform around that root, so the unique finite roots
+converge to it.  This proves \eqref{eq:terminalcritical-limit}
+and the eventual-failure assertion.
+\end{proof}
+
+
+For $n=3$, this critical level is exactly $\alpha_\star$ of the main paper.
+The derivative identifies why comparison fails: the last two barycentric
+weights reverse order. It does not construct an i.i.d. distribution with
+Stringer undercoverage. The tetrahedral theorem therefore suggests two
+distinct questions: extending the active-gap section inequality to higher
+dimensions, and proving coverage beyond the range of pointwise comparison.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{carlson1991} B.~C. Carlson, B-splines, hypergeometric functions,
+and Dirichlet averages, \emph{Journal of Approximation Theory} \textbf{67}
+(1991), 311--325,
+\url{https://doi.org/10.1016/0021-9045(91)90006-V}.
+
+\bibitem{lasserre2015} J.~B. Lasserre, Volume of slices and sections of the
+simplex in closed form, \emph{Optimization Letters} \textbf{9} (2015),
+1263--1269, \url{https://doi.org/10.1007/s11590-015-0898-z}.
+
+\end{thebibliography}
+\end{document}
