@@ -183,14 +183,29 @@ its least and greatest distinct knots to zero and one.  On any face of this
 compact ordered-knot polytope, collect the equal consecutive knots into
 blocks.  If their distinct values are $y_1<\cdots<y_k$, put
 $W_b=\sum_{i\text{ in block }b}D_i$ and let $A_b$ be the corresponding sum
-of the $c_i$.  Differentiation of the cap at a regular section gives
+of the $c_i$.  The cap probability is continuous in $(x,c)$ for nonconstant
+$x$ by dominated convergence, since $\Pr(T=q)=0$.  Allowing the endpoint
+values to vary temporarily, we claim
 \begin{equation}\label{eq:capderivative}
  \frac{\partial}{\partial y_b}
  \Pr\!\left\{\sum_a y_aW_a>\sum_a y_aA_a\right\}
  =f(q)\{\E(W_b\mid T=q)-A_b\},
 \end{equation}
-where $f$ is the density of $T$. At an interior knot level this identity
-extends by continuity of the section integrals.
+where $f$ is the density of $T$. To see this, fix all coordinates of $D$
+except $D_0,D_{N-1}$ and integrate first in $s=D_{N-1}$ from zero to
+$L=D_0+D_{N-1}$.  The simplex density in these coordinates is constant.
+Along this segment $T-q$ has slope $y_k-y_1>0$, so the cap length is
+$L$ minus the root of $T=q$ clipped to $[0,L]$.  Even if $q$ is an
+interior knot, the root hits an endpoint only on a null set of the
+remaining coordinates, since neither endpoint equation holds identically
+($y_1<q<y_k$).  For an interior root, implicit differentiation gives
+the length derivative $(W_b-A_b)/(y_k-y_1)$ at the root, and outside
+the segment the derivative is zero.  Clipping is Lipschitz and the gap
+stays locally bounded away from zero, so dominated convergence gives
+continuous partial derivatives.  Changing variables from $s$ to $T$
+gives the same factor $1/(y_k-y_1)$ in the section density, proving
+\eqref{eq:capderivative}.  The same integral with weight one gives
+$f(q)>0$ since the section meets the simplex interior.
 
 At a relative-interior stationary point, the right side vanishes for every
 nonendpoint block.  The two identities
@@ -250,17 +265,17 @@ centered knots in the form
 \begin{equation}\label{eq:normalizedfourknots}
  (-1,-u,tv,t),\qquad 0<u,v<1,\quad t>0.
 \end{equation}
-For positive temporary variables $A,B,C,D$, the divided-difference formula \cite{carlson1991,lasserre2015}
+For positive temporary variables $A,B,C,Z$, the divided-difference formula \cite{carlson1991,lasserre2015}
 and its derivative give
 \begin{align}
- p(A,B,C,D)&=
- \frac{C^3}{(C+A)(C+B)(C-D)}
- +\frac{D^3}{(D+A)(D+B)(D-C)},\label{eq:fourcapformula}\\
- \gamma&=f(0)^{-1}(-p_A,-p_B,p_C,p_D),
+ p(A,B,C,Z)&=
+ \frac{C^3}{(C+A)(C+B)(C-Z)}
+ +\frac{Z^3}{(Z+A)(Z+B)(Z-C)},\label{eq:fourcapformula}\\
+ \gamma&=f(0)^{-1}(-p_A,-p_B,p_C,p_Z),
 \end{align}
 where the density $f(0)$ is obtained from \eqref{eq:fourcapformula} by
-replacing $C^3,D^3$ with $3C^2,3D^2$.  This is followed by
-$(A,B,C,D)=(1,u,tv,t)$.  Exact simplification of the upper
+replacing $C^3,Z^3$ with $3C^2,3Z^2$.  This is followed by
+$(A,B,C,Z)=(1,u,tv,t)$.  Exact simplification of the upper
 centroid-order condition gives
 \begin{equation}\label{eq:orderfactor}
  \gamma_3-\gamma_2=\frac{(v-1)R(u,v,t)}{\Delta_0(u,v,t)},
